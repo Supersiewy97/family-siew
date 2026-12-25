@@ -1,5 +1,6 @@
 // 背景音乐：曲子写在 tunes.js，这里管选曲、播放和换页不断。
-// 预设关着，按页首的音符选一首才播。播着的时候，下一页开在这一页上面的框里，音乐才不会断。
+// 登录页自己播“威风出场”，登录成功后换成“像素小跑”；按页首的音符可以换曲或关掉，关掉后就不再自己播。
+// 播着的时候，下一页开在这一页上面的框里，音乐才不会断。
 let band;
 
 // 小小的回音，像在山谷里。
@@ -84,7 +85,6 @@ function stopMusic() {
 // 换曲：旧的那首很快收小，新的从头开始。
 function changeTune(id) {
   tuneNow = id;
-  rememberMusic(device, "music-tune", id);
   rememberMusic(visit, "music-step", 0);
   if (!band) return;
   const { context, master, timer } = band;
@@ -99,6 +99,8 @@ function changeTune(id) {
 const savedTune = rememberMusic(device, "music-tune");
 let tuneNow = Object.hasOwn(TUNES, savedTune ?? "") ? savedTune : "journey";
 let playing = rememberMusic(device, "music") === "on";
+const musicRefused = () => rememberMusic(device, "music") === "off";
+const atDoor = document.body.classList.contains("login-page");
 let hushed = false;
 const mayPlay = () => playing && !hushed && !document.hidden;
 
@@ -117,12 +119,20 @@ window.musicBox = musicHost ?? {
   tune: () => tuneNow,
   // 选一首就播；不给名字就是关掉。
   choose(id) {
+    rememberMusic(device, "music", id ? "on" : "off");
+    if (id) rememberMusic(device, "music-tune", id);
     if (id && id !== tuneNow) changeTune(id);
     else if (Boolean(id) === playing) return;
     playing = Boolean(id);
-    rememberMusic(device, "music", playing ? "on" : "off");
     if (playing && !hushed) startMusic();
     else stopMusic();
+  },
+  // 登录页的音乐，不算自己选的，所以不记住。
+  welcome() {
+    if (musicRefused() || (playing && tuneNow === "grand")) return;
+    if (tuneNow !== "grand") changeTune("grand");
+    playing = true;
+    if (!hushed) startMusic();
   },
   // 看影片时音乐先停，看完再接着播。
   hush(on) {
@@ -133,6 +143,8 @@ window.musicBox = musicHost ?? {
     else startMusic();
   },
 };
+
+if (atDoor) musicBox.welcome();
 
 {
   const opener = document.querySelector("[data-music]");
@@ -229,6 +241,22 @@ function hideFrame() {
   for (const part of document.body.children) part.inert = false;
   document.documentElement.classList.remove("has-frame");
   document.title = ownTitle;
+}
+
+// 登录成功：音乐让一让，小铜铃响一声，再到首页播“像素小跑”。
+async function walkIn(url) {
+  musicBox.hush(true);
+  musicBox.playSound("done");
+  await new Promise((go) => setTimeout(go, 900));
+  if (!musicRefused()) musicBox.choose("pixelrun");
+  if (musicHost || !musicBox.isOn()) {
+    musicBox.hush(false);
+    location.replace(url);
+    return;
+  }
+  // 首页开在框里，浏览器才肯接着出声；网址换掉，按“上一页”不会回到登录页。
+  history.replaceState({ framed: true }, "", url);
+  showFrame(url);
 }
 
 if (!musicHost) {

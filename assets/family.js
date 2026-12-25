@@ -151,7 +151,7 @@ async function loadMe() {
 onSubmit($("[data-login-form]"), async ({ email, password }) => {
   await run(db.auth.signInWithPassword({ email: email.trim(), password }));
   const me = await loadMe();
-  location.assign(link(me?.status === "approved" ? "/" : "/account/"));
+  await walkIn(link(me?.status === "approved" ? "/" : "/account/"));
 });
 
 onSubmit($("[data-join-form]"), async ({ email, password, nickname, relation }) => {
