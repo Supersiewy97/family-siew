@@ -201,13 +201,21 @@ const ownPage = location.pathname + location.search;
 let ownTitle;
 let frame = null;
 let frameLogin;
-const hasLogin = () => {
+const loginKeys = () => {
   try {
-    return Object.keys(localStorage).some((key) => /^sb-.*-auth-token$/.test(key));
+    return Object.keys(localStorage).filter((key) => /^sb-.*-auth-token$/.test(key));
   } catch {
-    return false;
+    return [];
   }
 };
+const hasLogin = () => loginKeys().length > 0;
+const forgetLogin = () => loginKeys().forEach((key) => localStorage.removeItem(key));
+
+// 退出后按“上一页”，浏览器可能拿出登录时的旧画面，所以重新打开一次。
+const loginAtStart = hasLogin();
+addEventListener("pageshow", (event) => {
+  if (event.persisted && loginAtStart && !hasLogin()) location.reload();
+});
 
 function showFrame(url) {
   for (const dialog of document.querySelectorAll("dialog[open]")) dialog.close();

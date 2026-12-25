@@ -130,7 +130,16 @@ function showEntry(me) {
   entry.href = link("/account/");
   entry.setAttribute("aria-label", `我的账号：${me.nickname}`);
   entry.replaceChildren(avatar(me), make("span", "", me.nickname));
+  $("[data-logout]").hidden = false;
 }
+
+$("[data-logout]").addEventListener("click", async () => {
+  const { error } = await db.auth.signOut({ scope: "local" });
+  // 断网时也要退得出去：直接清掉这台设备上的登录。
+  if (error) forgetLogin();
+  // 连外面那一页一起换掉，登录时的画面才不会留在下面。
+  (musicHost ? window.parent : window).location.replace(link("/login/"));
+});
 
 async function loadMe() {
   if (!db) return null;
@@ -254,11 +263,6 @@ function showAccount(me) {
     await run(db.auth.updateUser({ password }));
     passwordForm.reset();
     return "密码换好了，下次用新的登录。";
-  });
-
-  $("[data-logout]", root).addEventListener("click", async () => {
-    await db.auth.signOut({ scope: "local" });
-    location.assign(link("/"));
   });
 }
 

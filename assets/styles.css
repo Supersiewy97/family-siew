@@ -1157,6 +1157,19 @@ dd {
   font-size: 14px;
 }
 
+.site-header .site-logout {
+  flex: none;
+  margin-left: -14px;
+  padding-inline: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.site-header .site-logout:hover {
+  color: var(--accent);
+}
+
 .site-me > span:last-child {
   overflow: hidden;
   text-overflow: ellipsis;
@@ -3205,6 +3218,31 @@ button.person:hover {
   }
 }
 
+/* 窗口不够宽时，页首排紧一点，“退出登录”才放得下。 */
+@media (max-width: 999px) {
+  .site-header__inner {
+    gap: 14px;
+  }
+
+  .site-nav {
+    gap: 14px;
+  }
+
+  .site-me {
+    max-width: 7.5em;
+  }
+
+  .site-header .site-logout {
+    margin-left: -8px;
+  }
+}
+
+@media (max-width: 860px) {
+  .site-me > span:last-child {
+    display: none;
+  }
+}
+
 @media (max-width: 760px) {
   :root {
     --gutter: 20px;
@@ -3235,6 +3273,14 @@ button.person:hover {
     font-size: 16px;
   }
 
+  /* 手机窄：留头像和“退出”，名字收起来。 */
+  .site-header .site-logout {
+    margin-left: -8px;
+  }
+
+  .site-logout span {
+    display: none;
+  }
 
   .site-nav a {
     font-size: 14px;
@@ -3416,6 +3462,16 @@ button.person:hover {
 
   .lightbox--talk .lightbox__stage figure {
     grid-column: 1 / 3;
+  }
+}
+
+@media (max-width: 374px) {
+  .site-header__inner {
+    column-gap: 8px;
+  }
+
+  .site-header .site-logout {
+    margin-left: 0;
   }
 }
 
