@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN" data-root="/family-siew" data-backend-url="https://wlpgwoafcaznbkbbvcdy.supabase.co" data-backend-key="sb_publishable_OtyfvPhuMOcOfd9Q4L6vtQ_uBlU6c3B">
+  <head>
+    
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="一家人的相册、论坛和家谱。" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#17212b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Family SIEW" />
+    <meta property="og:title" content="我的账号 — Family SIEW" />
+    <meta property="og:description" content="一家人的相册、论坛和家谱。" />
+    <meta property="og:url" content="https://supersiewy97.github.io/family-siew/account/" />
+    <link rel="canonical" href="https://supersiewy97.github.io/family-siew/account/" />
+    <link rel="icon" href="/family-siew/assets/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/family-siew/assets/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/family-siew/assets/styles.css" />
+    <style>:root { --accent: #f0b35a; --accent-dark: #ffd08a; }</style>
+    <script src="/family-siew/assets/sounds.js" defer></script>
+    <script src="/family-siew/assets/tunes.js" defer></script>
+    <script src="/family-siew/assets/music.js" defer></script>
+    <script src="/family-siew/assets/site.js" defer></script>
+    <script src="/family-siew/assets/supabase.js" defer></script>
+    <script src="/family-siew/assets/faces.js" defer></script>
+    <script src="/family-siew/assets/words.js" defer></script>
+    <script src="/family-siew/assets/talk.js" defer></script>
+    <script src="/family-siew/assets/cover.js" defer></script>
+    <script src="/family-siew/assets/albums.js" defer></script>
+    <script src="/family-siew/assets/calendar.js" defer></script>
+    <script src="/family-siew/assets/stories.js" defer></script>
+    <script src="/family-siew/assets/awards.js" defer></script>
+    <script src="/family-siew/assets/family.js" defer></script>
+    <title>我的账号 — Family SIEW</title>
+  </head>
+  <body class="account-page">
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="site-header" data-header>
+      <div class="site-header__inner page-width">
+        <a class="brand" href="/family-siew/" aria-label="Family SIEW 首页">
+          <img class="brand__totem" src="/family-siew/assets/totem.webp" alt="" width="48" height="48" />
+          <span class="brand__name">Family SIEW<span>萧家人</span></span>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+          
+            <a href="/family-siew/">首页</a>
+          
+            <a href="/family-siew/projects/">相册</a>
+          
+            <a href="/family-siew/forum/">论坛</a>
+          
+            <a href="/family-siew/people/">人物</a>
+          
+            <a href="/family-siew/family/">家谱</a>
+          
+            <a href="/family-siew/calendar/">日历</a>
+          
+            <a href="/family-siew/about/">关于我们</a>
+          
+        </nav>
+        <div class="sounds">
+          <button class="sound sound--music" type="button" aria-label="选背景音乐" title="选背景音乐" aria-pressed="false" popovertarget="music-menu" data-music></button>
+          <div class="music-menu" id="music-menu" popover aria-label="背景音乐" role="group" data-music-menu></div>
+          <button class="sound" type="button" aria-label="按钮声音" title="按钮声音" aria-pressed="true" data-sound></button>
+        </div>
+        <a class="site-login" data-login-entry href="/family-siew/login/">登录</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="panel page-width" data-account>
+  <div class="account-head">
+    <div>
+      <h1>我的账号</h1>
+      <p class="panel__lead" role="status" data-account-status></p>
+    </div>
+    <div class="account-face" data-account-face hidden>
+      <span data-avatar-now></span>
+      <button class="text-button" type="button" aria-expanded="false" data-avatar-open>换头像</button>
+    </div>
+  </div>
+  <div data-account-body hidden>
+    <p data-account-admin hidden><a class="underlined-link" href="/family-siew/members/">管理家人</a></p>
+    <form class="form" method="post" data-avatar-form hidden>
+      <label for="avatar">头像：选一张照片，或选下面的卡通头像</label>
+      <input id="avatar" name="avatar" type="file" accept="image/*" />
+      <div class="crop" data-crop hidden>
+  <canvas width="640" height="640" tabindex="0" role="img" aria-label="头像预览，拖动照片调整位置，也可以用方向键" data-crop-view></canvas>
+  <p>拖动照片，调整位置。</p>
+  <label for="avatar-zoom">放大缩小</label>
+  <input id="avatar-zoom" type="range" min="1" max="4" step="0.01" value="1" data-crop-zoom />
+</div>
+<div class="faces" data-faces></div>
+
+      <button class="button" type="submit">换头像</button>
+      <button class="text-button" type="button" data-avatar-remove hidden>不用照片，用名字的第一个字</button>
+      <p role="status" data-form-status></p>
+    </form>
+    <form class="form" method="post" data-nickname-form hidden>
+      <label for="nickname">昵称</label>
+      <input id="nickname" name="nickname" autocomplete="nickname" maxlength="30" required />
+      <button class="button" type="submit">保存昵称</button>
+      <p role="status" data-form-status></p>
+    </form>
+    <section class="my-story my-awards" id="my-awards" aria-labelledby="my-awards-title" data-my-awards hidden>
+      <h2 id="my-awards-title">我的封号和标签</h2>
+      <ul class="honor-list" data-my-honor hidden></ul>
+      <p class="panel__lead" data-my-seat></p>
+      <p>封号和管理员贴的标签都会显示在名字旁边。自动解锁的，可以自己选一个来显示。</p>
+      <ul class="award-list" data-my-awards-list></ul>
+      <button class="text-button" type="button" data-badge-hide hidden>不显示自动解锁的</button>
+      <p role="status" data-my-awards-status></p>
+      <a class="underlined-link" data-my-profile href="/family-siew/member/">看我的个人页</a>
+    </section>
+    <section class="my-story" id="my-story" aria-labelledby="my-story-title" data-my-story hidden>
+      <h2 id="my-story-title">我的自传</h2>
+      <p class="panel__lead">发布以后，会出现在“人物”那一页。</p>
+      <p role="status" data-my-story-status></p>
+      
+<form class="form story-form" method="post" data-story-form hidden>
+  <p class="story-form__state" data-story-state></p>
+  <label for="story-name">名字</label>
+  <input id="story-name" name="name" maxlength="40" autocomplete="off" required />
+  <label for="story-role">称呼（例如爷爷、妈妈，可以空着）</label>
+  <input id="story-role" name="role" maxlength="20" autocomplete="off" />
+  <label for="story-intro">一句话介绍（可以空着）</label>
+  <input id="story-intro" name="intro" maxlength="60" autocomplete="off" />
+  <label for="story-body">自传</label>
+  <textarea id="story-body" name="body" rows="14" maxlength="20000" placeholder="在哪里出生、小时候的事、做过的工作、最难忘的一天……"></textarea>
+  <label for="story-portrait">特写照片（一张，放在最上面）</label>
+  <div class="story-form__photos" data-story-portrait-now></div>
+  <input id="story-portrait" name="portrait" type="file" accept="image/*" />
+  <label for="story-photos">生活照（最多 10 张）</label>
+  <div class="story-form__photos" data-story-photos-now></div>
+  <input id="story-photos" name="photos" type="file" accept="image/*" multiple />
+  <div class="form__actions">
+    <button class="button" type="submit" data-story-publish>发布</button>
+    <button class="text-button" type="button" data-story-draft>存草稿</button>
+    <a class="text-button" data-story-view hidden>看我的特写</a>
+  </div>
+  <p role="status" data-form-status></p>
+</form>
+
+    </section>
+    <form class="form" method="post" data-password-form>
+      <label for="password">新密码</label>
+      <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required />
+      <button class="button" type="submit">换密码</button>
+      <p role="status" data-form-status></p>
+    </form>
+    <button class="button button--quiet" type="button" data-logout>退出登录</button>
+  </div>
+</section>
+
+    </main>
+
+    <footer class="site-footer page-width">
+      <span>© Family SIEW 2026</span>
+      <span data-words="site.footer">家庭相册与论坛</span>
+    </footer>
+
+    <dialog class="lightbox" data-lightbox aria-label="全屏查看照片">
+      <div class="lightbox__bar">
+        <p data-lightbox-caption>照片</p>
+        <button type="button" data-lightbox-close>关闭</button>
+      </div>
+      <div class="lightbox__stage">
+        <button class="lightbox__nav lightbox__nav--previous" type="button" data-lightbox-previous>上一张</button>
+        <figure>
+          <div class="stack" data-lightbox-stack></div>
+          <figcaption data-lightbox-detail></figcaption>
+        </figure>
+        <button class="lightbox__nav lightbox__nav--next" type="button" data-lightbox-next>下一张</button>
+        <aside class="lightbox__talk" aria-label="留言" data-lightbox-talk hidden></aside>
+      </div>
+    </dialog>
+  </body>
+</html>

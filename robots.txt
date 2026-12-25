@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /
+
+Sitemap: https://supersiewy97.github.io/family-siew/sitemap.xml
